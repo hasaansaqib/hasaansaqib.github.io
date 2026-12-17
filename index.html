@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasaan Saqib — Graphic Designer and 3D Artist</title>
+<meta name="claude:search" content="A portfolio website for a graphic designer and 3D artist, split into three sections: graphic design and branding, commercial 3D, and games and real-time work. Large image and video catalogues, a full-screen work carousel, and scroll transitions from flat design into 3D and games. Also called a design portfolio, CV site or showreel site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top" id="top">
+  <a class="brand" href="#home" aria-label="Hasaan Saqib, home">Hasaan Saqib</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#graphic" data-r="graphic">Graphic Design</a>
+    <a href="#commercial-3d" data-r="commercial-3d">Commercial 3D</a>
+    <a href="#games" data-r="games">Game Design</a>
+    <a href="#about" data-r="about">About</a>
+  </nav>
+  <a class="cta" href="#contact">Contact</a>
+  <button type="button" class="menu-b" id="menub" aria-expanded="false" aria-controls="mnu">Menu</button>
+</header>
+<div class="mnu" id="mnu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button type="button" class="x" id="mnux">Close</button>
+  <a href="#graphic">Graphic Design</a>
+  <a href="#commercial-3d">Commercial 3D</a>
+  <a href="#games">Game Design</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</div>
+<main id="app" tabindex="-1"><div class="loading"></div></main>
+<footer class="foot" id="contact">
+  <p class="foot-k mono">Open to remote roles, freelance, agency and in-house work</p>
+  <h2 class="foot-h">Let’s make<br>something <em>bold.</em></h2>
+  <div class="mail">
+    <a class="m" href="mailto:hassansaqib1995@gmail.com">hassansaqib1995@gmail.com</a>
+    <button type="button" class="pill" id="copy">Copy email</button>
+    <a class="pill solid" href="https://wa.me/923228026701">WhatsApp · +92 322 8026701</a>
+  </div>
+  <ul class="links">
+    <li><a href="https://www.linkedin.com/in/hasaan-saqib-7b641b223">LinkedIn</a></li>
+    <li><a href="https://www.behance.net/hasaandesigns">Behance</a></li>
+    <li><a href="https://www.artstation.com/hasaandesigns">ArtStation</a></li>
+    <li><a href="https://www.instagram.com/hasaandesigns/">Instagram</a></li>
+  </ul>
+  <p class="fine mono"><span>Hasaan Saqib · Lahore, Pakistan</span><span>Graphic design · 3D · Games</span></p>
+</footer>
+<div class="lb" id="lb" hidden>
+  <button type="button" class="lb-x" id="lbx" aria-label="Close">×</button>
+  <button type="button" class="lb-p" id="lbp" aria-label="Previous image">‹</button>
+  <img id="lbi" alt="">
+  <button type="button" class="lb-n" id="lbn" aria-label="Next image">›</button>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
