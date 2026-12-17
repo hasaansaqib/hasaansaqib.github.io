@@ -46,7 +46,7 @@ const S6 = [
   {p: 'mky', vids: ['mky-hoops', 'mky-oval', 'mky-chain'], t: 'MKY', k: 'Commercial 3D', g: 1},
   {p: 'digipot', vid: 'h-dig', t: 'Digipot', k: 'Commercial 3D', g: 1},
   {p: 'level-design', imgs: ['x-lvl-09', 'lvl-13', 'lvl-11', 'x-lvl-12'], t: 'Open-world level', k: 'Game Design', g: 2},
-  {p: 'space-odyssey', vid: 'h-spo', t: 'Pakistan Space Odyssey', k: 'Game Design', g: 2},
+  {p: 'space-odyssey', imgs: ['h-spo-1', 'h-spo-2', 'h-spo-3', 'h-spo-4'], t: 'Pakistan Space Odyssey', k: 'Game Design', g: 2},
 ];
 const HS = S6;
 const TZ = ['mcp-01', 'paf-01', 'gob-02', 'msf-01', 'let-03', 'pst-04', 'det-08', 'ksm-04', 'mcs-02', 'paf-04', 'gob-05', 'mcp-06', 'pst-09', 'let-05', 'det-03'];
