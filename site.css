@@ -320,3 +320,4 @@ figcaption{padding:10px calc(var(--pad) - var(--g)) 0;opacity:.65}
 .bars.grp .bg:has(.on) .mono{opacity:1;color:var(--ember)}
 .bars.grp .bg>div{display:flex;gap:6px}
 @media (max-width:860px){.bars.grp{gap:10px}.bars.grp .bg .mono{font-size:9px}}
+.sl video{transform:none!important;transition:none}
