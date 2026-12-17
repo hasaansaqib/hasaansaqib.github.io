@@ -246,7 +246,7 @@ function route() {
   document.title = v.title;
   document.body.classList.toggle('lt', v.light);
   const cur = P[h] ? P[h].door : h;
-  document.querySelectorAll('.nav a').forEach(a => a.dataset.r === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('.nav a,.mtab a[data-r],.mchip a[data-r],.msh a[data-r]').forEach(a => a.dataset.r === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   window.scrollTo(0, 0);
   wire();
 }
@@ -397,7 +397,11 @@ function posterTrack() {
 /* ---------- menu, lightbox, copy ---------- */
 const mnu = document.getElementById('mnu'), mb = document.getElementById('menub');
 function closeMenu() { mnu.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }
-mb.addEventListener('click', () => { mnu.classList.add('open'); mb.setAttribute('aria-expanded', 'true'); document.getElementById('mnux').focus(); });
+const msh = document.getElementById('msh');
+function closeSheet() { msh.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }
+document.getElementById('mshx').addEventListener('click', closeSheet);
+msh.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(closeSheet, 50)));
+mb.addEventListener('click', () => { if (document.documentElement.classList.contains('m-b')) { msh.classList.add('open'); mb.setAttribute('aria-expanded', 'true'); document.getElementById('mshx').focus(); return; } mnu.classList.add('open'); mb.setAttribute('aria-expanded', 'true'); document.getElementById('mnux').focus(); });
 document.getElementById('mnux').addEventListener('click', closeMenu);
 mnu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (a.getAttribute('href') === location.hash) closeMenu(); }));
 

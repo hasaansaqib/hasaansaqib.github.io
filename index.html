@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="m-b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
     <a href="#about" data-r="about">About</a>
   </nav>
   <a class="cta" href="#contact">Contact</a>
-  <button type="button" class="menu-b" id="menub" aria-expanded="false" aria-controls="mnu">Menu</button>
+  <button type="button" class="menu-b" id="menub" aria-expanded="false" aria-controls="mnu"><svg class="burg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
 </header>
 <div class="mnu" id="mnu" role="dialog" aria-modal="true" aria-label="Menu">
   <button type="button" class="x" id="mnux">Close</button>
@@ -39,6 +39,15 @@
   <a href="#games">Game Design</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
+</div>
+<div class="msh" id="msh" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="msh-h"><span class="mono">Menu</span><button type="button" class="msh-x" id="mshx" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <a href="#home" data-r="home" class="msh-i"><b>00</b><span><em>Home</em><small>Highlights from every section</small></span><i style="background-image:url(img/x-mc-01.webp)"></i></a>
+  <a href="#graphic" data-r="graphic" class="msh-i"><b>01</b><span><em>Graphic Design</em><small>Branding, posters, type, motion graphics</small></span><i style="background-image:url(img/x-mc-05.webp)"></i></a>
+  <a href="#commercial-3d" data-r="commercial-3d" class="msh-i"><b>02</b><span><em>Commercial 3D</em><small>Product renders, architecture, 3D motion</small></span><i style="background-image:url(img/x-dig-01.webp)"></i></a>
+  <a href="#games" data-r="games" class="msh-i"><b>03</b><span><em>Game Design</em><small>Levels, assets, real-time worlds</small></span><i style="background-image:url(img/spo-04.webp)"></i></a>
+  <a href="#about" data-r="about" class="msh-i"><b>04</b><span><em>About</em><small>Experience, tools, education</small></span><i style="background-image:url(img/me.webp)"></i></a>
+  <div class="msh-c"><a href="mailto:hassansaqib1995@gmail.com" class="pill">Email</a><a href="https://wa.me/923228026701" class="pill solid">WhatsApp</a></div>
 </div>
 <main id="app" tabindex="-1"><div class="loading"></div></main>
 <footer class="foot" id="contact">
