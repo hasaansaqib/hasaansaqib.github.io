@@ -282,7 +282,7 @@ function hero() {
     prev.classList.remove('on'); prev.classList.add('was'); prev.tabIndex = -1;
     setTimeout(() => { prev.classList.remove('was'); vids(prev).forEach(v => v.pause()); }, 1200);
     k = n; sl[k].classList.add('on'); sl[k].tabIndex = 0;
-    vids(sl[k]).forEach(loadPlay);
+    vids(sl[k]).forEach(v => { try { v.currentTime = 0; } catch (e) {} loadPlay(v); });
     bars.forEach((b, i) => { b.className = i < k ? 'done' : i === k ? 'on' : ''; });
     const s = HS[k];
     document.getElementById('hxi').textContent = String(k + 1).padStart(2, '0');
