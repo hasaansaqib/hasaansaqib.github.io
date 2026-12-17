@@ -41,11 +41,11 @@ const S3 = [
   {p: 'games', img: 'x-lvl-09', t: 'Game Design', k: 'Levels · game art · real-time worlds'},
 ];
 const S6 = [
-  {p: 'minimal-chaos', vid: 'h-mc', t: 'Minimal Chaos', k: 'Graphic Design', g: 0},
-  {p: 'madanjeet', vid: 'h-msf', t: 'Madanjeet Singh Foundation', k: 'Graphic Design', g: 0},
+  {p: 'minimal-chaos', imgs: ['x-mc-05', 'x-mc-06', 'mc-07'], t: 'Minimal Chaos', k: 'Graphic Design', g: 0},
+  {p: 'madanjeet', imgs: ['x-msf-03', 'msf-05', 'x-msf-07', 'msf-04'], t: 'Madanjeet Singh Foundation', k: 'Graphic Design', g: 0},
   {p: 'mky', vids: ['mky-hoops', 'mky-oval', 'mky-chain'], t: 'MKY', k: 'Commercial 3D', g: 1},
   {p: 'digipot', vid: 'h-dig', t: 'Digipot', k: 'Commercial 3D', g: 1},
-  {p: 'level-design', vid: 'h-lvl', t: 'Open-world level', k: 'Game Design', g: 2},
+  {p: 'level-design', imgs: ['x-lvl-09', 'lvl-13', 'lvl-11', 'x-lvl-12'], t: 'Open-world level', k: 'Game Design', g: 2},
   {p: 'space-odyssey', vid: 'h-spo', t: 'Pakistan Space Odyssey', k: 'Game Design', g: 2},
 ];
 const HS = S6;
@@ -57,7 +57,7 @@ function chapter(door) {
 }
 function home() {
   const slides = HS.map((s, i) => `<a class="sl${s.vids ? ' tri' : ''}${i === 0 ? ' on' : ''}" href="#${s.p}" tabindex="${i === 0 ? 0 : -1}" aria-label="${esc(s.t)}">
-      ${s.vids ? s.vids.map(v => `<video muted loop playsinline preload="none" poster="vid/${v}.jpg" data-src="vid/${v}.mp4"></video>`).join('') : s.vid ? `<video muted loop playsinline preload="none" poster="vid/${s.vid}.jpg" data-src="vid/${s.vid}.mp4"></video>` : `<img src="img/${s.img}.webp" alt="" ${i < 2 ? '' : 'loading="lazy"'}>`}
+      ${s.vids ? s.vids.map(v => `<video muted loop playsinline preload="none" poster="vid/${v}.jpg" data-src="vid/${v}.mp4"></video>`).join('') : s.imgs ? `<div class="xf">${s.imgs.map((m, n) => `<img class="${n === 0 ? 'on' : ''}" src="img/${m}.webp" alt="" ${i === 0 ? '' : 'loading="lazy"'} decoding="async">`).join('')}</div>` : s.vid ? `<video muted loop playsinline preload="none" poster="vid/${s.vid}.jpg" data-src="vid/${s.vid}.mp4"></video>` : `<img src="img/${s.img}.webp" alt="" ${i < 2 ? '' : 'loading="lazy"'}>`}
     </a>`).join('');
   const mq = MQ.map(m => `<span>${m}</span>`).join('');
   const posters = SITE.posters.map(([n, pid]) => `<a href="#${pid}" style="--ar:${ar(n).toFixed(4)}"><img src="img/${n}.webp" alt="${esc(P[pid].title)}" loading="lazy"><span class="lab mono">${esc(P[pid].title)} ↗</span></a>`).join('');
@@ -271,7 +271,7 @@ function hero() {
   const hx = document.getElementById('hx');
   if (!hx) return;
   const sl = [...hx.querySelectorAll('.sl')], bars = [...hx.querySelectorAll('#bars button')];
-  const DUR = 5500;
+  const DUR = 7000;
   let k = 0, t;
   const vids = s => s.querySelectorAll('video');
   vids(sl[0]).forEach(loadPlay);
@@ -292,6 +292,8 @@ function hero() {
     const nxt = sl[(k + 1) % sl.length].querySelector('img'); if (nxt) nxt.loading = 'eager';
     restart();
   }
+  let xt = setInterval(() => { const im = [...sl[k].querySelectorAll('.xf img')]; if (im.length < 2 || reduce) return; const c = im.findIndex(x => x.classList.contains('on')); im[c].classList.remove('on'); im[(c + 1) % im.length].classList.add('on'); }, 2000);
+  cleanups.push(() => clearInterval(xt));
   function restart() { clearTimeout(t); if (!reduce) t = setTimeout(() => show((k + 1) % sl.length), DUR); }
   bars.forEach((b, i) => b.addEventListener('click', () => show(i)));
   hx.style.setProperty('--dur', DUR + 'ms');

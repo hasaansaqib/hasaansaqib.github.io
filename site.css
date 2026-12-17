@@ -321,3 +321,6 @@ figcaption{padding:10px calc(var(--pad) - var(--g)) 0;opacity:.65}
 .bars.grp .bg>div{display:flex;gap:6px}
 @media (max-width:860px){.bars.grp{gap:10px}.bars.grp .bg .mono{font-size:9px}}
 .sl video{transform:none!important;transition:none}
+.sl .xf{position:absolute;inset:0;background:#000}
+.sl .xf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none!important;transition:opacity 1s ease;opacity:0}
+.sl .xf img.on{opacity:1}
