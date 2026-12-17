@@ -312,3 +312,11 @@ figcaption{padding:10px calc(var(--pad) - var(--g)) 0;opacity:.65}
  .msh-c{display:flex;gap:8px;margin-top:auto;padding-top:14px}
  .msh-c .pill{flex:1;text-align:center}
 }
+
+/* hero: grouped progress bars */
+.bars.grp{gap:14px}
+.bars.grp .bg{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.bars.grp .bg .mono{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;transition:opacity .3s}
+.bars.grp .bg:has(.on) .mono{opacity:1;color:var(--ember)}
+.bars.grp .bg>div{display:flex;gap:6px}
+@media (max-width:860px){.bars.grp{gap:10px}.bars.grp .bg .mono{font-size:9px}}

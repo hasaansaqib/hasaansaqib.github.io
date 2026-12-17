@@ -35,18 +35,20 @@ const media = (m, cls = '') => m.startsWith('v:')
   : `<img class="${cls}" src="img/${m}.webp" alt="">`;
 
 /* ---------- home ---------- */
-const SLIDES = [
-  {p: 'minimal-chaos', img: 'x-mc-05', t: 'Minimal Chaos', k: 'Brand identity'},
-  {p: 'motion', vids: ['qawali', 'mehendi', 'baraat'], t: 'Wedding invitations', k: 'Motion design'},
-  {p: 'madanjeet', img: 'x-msf-03', t: 'Madanjeet Singh Foundation', k: 'Identity system'},
-  {p: 'kashm', img: 'x-ksm-03', t: 'Kashm', k: 'Packaging'},
-  {p: 'mky', vids: ['mky-hoops', 'mky-oval', 'mky-chain'], t: 'MKY', k: 'Jewellery in 3D'},
-  {p: 'digipot', img: 'x-dig-01', t: 'Digipot', k: 'Product 3D'},
-  {p: 'lahore-train-station', img: 'x-lts-01', t: 'Lahore Train Station', k: 'Real-time environment'},
-  {p: 'level-design', img: 'x-lvl-09', t: 'Open-world level', k: 'Level design'},
-  {p: 'space-odyssey', img: 'x-spo-09', t: 'Pakistan Space Odyssey', k: 'Real-time and VR'},
-  {p: 'characters-and-weapons', img: 'x-wpn-04', t: 'Sci-fi weapon', k: 'Game art'},
+const S3 = [
+  {p: 'graphic', img: 'x-mc-05', t: 'Graphic Design', k: 'Branding · packaging · posters · motion'},
+  {p: 'commercial-3d', vids: ['mky-hoops', 'mky-oval', 'mky-chain'], t: 'Commercial 3D', k: 'Product · jewellery · architecture'},
+  {p: 'games', img: 'x-lvl-09', t: 'Game Design', k: 'Levels · game art · real-time worlds'},
 ];
+const S6 = [
+  {p: 'minimal-chaos', vid: 'h-mc', t: 'Minimal Chaos', k: 'Graphic Design', g: 0},
+  {p: 'madanjeet', vid: 'h-msf', t: 'Madanjeet Singh Foundation', k: 'Graphic Design', g: 0},
+  {p: 'mky', vids: ['mky-hoops', 'mky-oval', 'mky-chain'], t: 'MKY', k: 'Commercial 3D', g: 1},
+  {p: 'digipot', vid: 'h-dig', t: 'Digipot', k: 'Commercial 3D', g: 1},
+  {p: 'level-design', vid: 'h-lvl', t: 'Open-world level', k: 'Game Design', g: 2},
+  {p: 'space-odyssey', vid: 'h-spo', t: 'Pakistan Space Odyssey', k: 'Game Design', g: 2},
+];
+const HS = S6;
 const TZ = ['mcp-01', 'paf-01', 'gob-02', 'msf-01', 'let-03', 'pst-04', 'det-08', 'ksm-04', 'mcs-02', 'paf-04', 'gob-05', 'mcp-06', 'pst-09', 'let-05', 'det-03'];
 const MQ = ['Brand identity', 'Packaging', 'Posters', 'Typography', 'Motion', 'Product renders', 'Jewellery', 'Environments', 'Level design', 'Texturing'];
 
@@ -54,8 +56,8 @@ function chapter(door) {
   return SITE.home[door].map(([id, n]) => showcase(P[id], n)).join('');
 }
 function home() {
-  const slides = SLIDES.map((s, i) => `<a class="sl${s.vids ? ' tri' : ''}${i === 0 ? ' on' : ''}" href="#${s.p}" tabindex="${i === 0 ? 0 : -1}" aria-label="${esc(s.t)}">
-      ${s.vids ? s.vids.map(v => `<video muted loop playsinline preload="none" poster="vid/${v}.jpg" data-src="vid/${v}.mp4"></video>`).join('') : `<img src="img/${s.img}.webp" alt="" ${i < 2 ? '' : 'loading="lazy"'}>`}
+  const slides = HS.map((s, i) => `<a class="sl${s.vids ? ' tri' : ''}${i === 0 ? ' on' : ''}" href="#${s.p}" tabindex="${i === 0 ? 0 : -1}" aria-label="${esc(s.t)}">
+      ${s.vids ? s.vids.map(v => `<video muted loop playsinline preload="none" poster="vid/${v}.jpg" data-src="vid/${v}.mp4"></video>`).join('') : s.vid ? `<video muted loop playsinline preload="none" poster="vid/${s.vid}.jpg" data-src="vid/${s.vid}.mp4"></video>` : `<img src="img/${s.img}.webp" alt="" ${i < 2 ? '' : 'loading="lazy"'}>`}
     </a>`).join('');
   const mq = MQ.map(m => `<span>${m}</span>`).join('');
   const posters = SITE.posters.map(([n, pid]) => `<a href="#${pid}" style="--ar:${ar(n).toFixed(4)}"><img src="img/${n}.webp" alt="${esc(P[pid].title)}" loading="lazy"><span class="lab mono">${esc(P[pid].title)} ↗</span></a>`).join('');
@@ -68,9 +70,9 @@ function home() {
         <p class="bio">Graphic designer and 3D artist, crafting brands across every format: from identity systems and packaging to product renders and game worlds.</p>
       </div>
       <div class="hx-r">
-        <p class="mono" id="hxk"><span id="hxi">01</span> / ${String(SLIDES.length).padStart(2, '0')} · <span id="hxkk">${SLIDES[0].k}</span></p>
-        <a class="hx-n" id="hxn" href="#${SLIDES[0].p}">${SLIDES[0].t} <b>↗</b></a>
-        <div class="bars" id="bars">${SLIDES.map((s, i) => `<button type="button" aria-label="Show ${esc(s.t)}"${i === 0 ? ' class="on"' : ''}><i></i></button>`).join('')}</div>
+        <p class="mono" id="hxk"><span id="hxi">01</span> / ${String(HS.length).padStart(2, '0')} · <span id="hxkk">${HS[0].k}</span></p>
+        <a class="hx-n" id="hxn" href="#${HS[0].p}">${HS[0].t} <b>↗</b></a>
+        <div class="bars grp" id="bars">${S3.map((g, gi) => `<div class="bg"><span class="mono">${g.t}</span><div>${HS.map((s, i) => s.g === gi ? `<button type="button" aria-label="Show ${esc(s.t)}"${i === 0 ? ' class="on"' : ''}><i></i></button>` : '').join('')}</div></div>`).join('')}</div>
       </div>
     </div>
   </section>
@@ -282,7 +284,7 @@ function hero() {
     k = n; sl[k].classList.add('on'); sl[k].tabIndex = 0;
     vids(sl[k]).forEach(loadPlay);
     bars.forEach((b, i) => { b.className = i < k ? 'done' : i === k ? 'on' : ''; });
-    const s = SLIDES[k];
+    const s = HS[k];
     document.getElementById('hxi').textContent = String(k + 1).padStart(2, '0');
     document.getElementById('hxkk').textContent = s.k;
     const a = document.getElementById('hxn'); a.href = '#' + s.p; a.innerHTML = `${esc(s.t)} <b>↗</b>`;
